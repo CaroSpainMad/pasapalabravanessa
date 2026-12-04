@@ -155,6 +155,7 @@ b { font-weight: 800; }
 .qcard { background: #fff; border-radius: 22px; border: 2px solid var(--line); border-top: 7px solid var(--pc); padding: 10px 14px; min-height: 104px; box-shadow: 0 10px 22px rgba(80, 40, 110, .1); }
 .qtag { font-family: var(--title); font-weight: 700; font-size: .85rem; color: var(--pc); margin-bottom: 3px; white-space: pre-wrap; }
 .qcard p { font-size: clamp(1.02rem, 4.4vw, 1.28rem); line-height: 1.32; font-weight: 700; }
+.qcard.long p { font-size: clamp(.88rem, 3.6vw, 1.12rem); line-height: 1.25; }
 .qcard.good { background: var(--green); border-color: var(--green); color: #fff; }
 .qcard.bad { background: var(--red); border-color: var(--red); color: #fff; }
 .qcard.good .qtag, .qcard.bad .qtag { color: #fff; }

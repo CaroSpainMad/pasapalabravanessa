@@ -2,7 +2,7 @@
    Estrategia: primero red y, si no hay internet, la copia guardada.
    Si cambias archivos, sube el número de VERSION. */
 const PREFIJO = 'supertia-';
-const VERSION = PREFIJO + 'v1';
+const VERSION = PREFIJO + 'v2';
 const ASSETS = [
   './', 'index.html', 'style.css', 'app.js', 'preguntas.js', 'manifest.webmanifest',
   'fonts/baloo-700.woff2', 'fonts/baloo-800.woff2', 'fonts/dm-500.woff2', 'fonts/dm-700.woff2',

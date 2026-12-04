@@ -26,7 +26,7 @@
   // temas de las preguntas (se muestran en la tarjeta y en las estadísticas)
   const TEMAS = [['cole', '📚', 'Cultura general'], ['nat', '🦋', 'Naturaleza'], ['geo', '🌍', 'Geografía'], ['gim', '🎀', 'Gimnasia rítmica'],
     ['dep', '🏅', 'Deportes'], ['cine', '🎬', 'Cine y cuentos'], ['mus', '🎵', 'Música'], ['cuerpo', '🫀', 'Cuerpo humano'],
-    ['mat', '➗', 'Matemáticas'], ['his', '🏛️', 'Historia'], ['art', '🎨', 'Arte y letras'], ['jue', '🎮', 'Videojuegos'], ['ing', '🇬🇧', 'Inglés']];
+    ['mat', '➗', 'Matemáticas'], ['his', '🏛️', 'Historia'], ['art', '🎨', 'Arte y letras'], ['jue', '🎮', 'Videojuegos'], ['ing', '🇬🇧', 'Inglés'], ['opo', '⚖️', 'Oposiciones']];
   const NIVELES = [[1, 'Chispa', 'Nivel 1'], [2, 'Cometa', 'Nivel 2'], [3, 'Súper', 'Nivel 3']];
   const nivelTxt = n => { const x = NIVELES.find(v => v[0] === n); return x ? x[2] + ' · ' + x[1] : 'Todos los niveles'; };
   const JUG = [0, 1, 2];
@@ -648,7 +648,7 @@
     const tm = TEMAS.find(x => x[0] === it.q.c);
     document.getElementById('qtag').textContent = tag + (tm ? '  ·  ' + tm[1] + ' ' + tm[2] : '');
     document.getElementById('qtext').textContent = it.q.q;
-    document.getElementById('qcard').className = 'qcard';
+    document.getElementById('qcard').className = 'qcard' + (it.q.q.length > 100 ? ' long' : '');
     const ans = document.getElementById('ans');
     ans.value = ''; ans.readOnly = false;
     if (!T.paused) ans.focus({ preventScroll: true });
