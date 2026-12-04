@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pasapalabra con superTía Vanessa</title>
+  <meta name="description" content="Rosco de palabras para jugar en familia.">
+  <meta name="theme-color" content="#4a1c86">
+  <meta name="robots" content="noindex">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="SuperTía">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app" aria-live="polite"></div>
+  <noscript>Esta app necesita JavaScript para funcionar.</noscript>
+  <div id="splash" aria-hidden="true">
+    <span class="sp-spark" style="left:12%;top:16%;font-size:2rem">✦</span>
+    <span class="sp-spark" style="right:14%;top:23%;font-size:1.4rem;animation-delay:.4s">✦</span>
+    <span class="sp-spark" style="left:20%;bottom:18%;font-size:1.2rem;animation-delay:.7s">✦</span>
+    <span class="sp-spark" style="right:18%;bottom:13%;font-size:2.2rem;animation-delay:.2s">✦</span>
+    <div class="sp-star">★</div>
+    <div class="sp-k">Pasapalabra con</div>
+    <div class="sp-n"><em>super</em>Tía Vanessa</div>
+    <svg class="sp-lazo" viewBox="0 0 520 90"><path pathLength="1000" d="M10 58 C70 4 130 6 166 44 S250 92 286 46 S340 0 352 36 S322 78 316 44 S372 12 420 40 S480 70 512 22"/><path pathLength="1000" d="M18 76 C90 30 150 40 200 66 S300 84 360 62 S460 40 506 56"/></svg>
+  </div>
+  <script src="preguntas.js"></script>
+  <script src="app.js"></script>
+  <script>
+    /* portada animada: unos 3 s y se salta con un toque */
+    (function () {
+      var s = document.getElementById('splash'); if (!s) return;
+      var ya = false;
+      function cerrar() { if (ya) return; ya = true; s.classList.add('out'); setTimeout(function () { s.remove(); }, 500); }
+      s.addEventListener('click', cerrar);
+      setTimeout(cerrar, 3200);
+    })();
+  </script>
+</body>
+</html>
