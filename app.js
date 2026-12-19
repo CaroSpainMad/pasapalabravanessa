@@ -26,7 +26,8 @@
   // temas de las preguntas (se muestran en la tarjeta y en las estadísticas)
   const TEMAS = [['cole', '📚', 'Cultura general'], ['nat', '🦋', 'Naturaleza'], ['geo', '🌍', 'Geografía'], ['gim', '🎀', 'Gimnasia rítmica'],
     ['dep', '🏅', 'Deportes'], ['cine', '🎬', 'Cine y cuentos'], ['mus', '🎵', 'Música'], ['cuerpo', '🫀', 'Cuerpo humano'],
-    ['mat', '➗', 'Matemáticas'], ['his', '🏛️', 'Historia'], ['art', '🎨', 'Arte y letras'], ['jue', '🎮', 'Videojuegos'], ['ing', '🇬🇧', 'Inglés'], ['opo', '⚖️', 'Oposiciones']];
+    ['mat', '➗', 'Matemáticas'], ['his', '🏛️', 'Historia'], ['art', '🎨', 'Arte y letras'], ['jue', '🎮', 'Videojuegos'], ['ing', '🇬🇧', 'Inglés'], ['opo', '⚖️', 'Oposiciones'], ['nav', '🎄', 'Navidad']];
+  const PESO_NAV = 3; // las preguntas de Navidad salen más a menudo (pon 1 para quitarles el protagonismo)
   const NIVELES = [[1, 'Chispa', 'Nivel 1'], [2, 'Cometa', 'Nivel 2'], [3, 'Súper', 'Nivel 3']];
   const nivelTxt = n => { const x = NIVELES.find(v => v[0] === n); return x ? x[2] + ' · ' + x[1] : 'Todos los niveles'; };
   const JUG = [0, 1, 2];
@@ -82,7 +83,7 @@
   /* ---------- selección de preguntas ---------- */
   function candidates(L, level, used) {
     const list = [];
-    for (const b of BANCO) if (b.l === L && b.n === level) list.push({ q: b, w: b.c === 'gim' ? 2 : 1 });
+    for (const b of BANCO) if (b.l === L && b.n === level) list.push({ q: b, w: b.c === 'gim' ? 2 : b.c === 'nav' ? PESO_NAV : 1 });
     for (const c of custom) if (c.l === L && (!c.n || c.n === level)) list.push({ q: c, w: 4 });
     return list.filter(x => !used.has(x.q.id));
   }
@@ -189,7 +190,7 @@
   function confetti() {
     const wrap = document.createElement('div');
     wrap.className = 'confetti';
-    const cols = ['#e83e8c', '#ffb703', '#12a8a0', '#7c4dff', '#ff7a59', '#3fbf6f'];
+    const cols = ['#d62f45', '#ffc83a', '#1f9d5b', '#ffffff', '#e8742f', '#3b78d8'];
     for (let i = 0; i < 80; i++) {
       const s = document.createElement('i');
       s.style.left = Math.random() * 100 + '%';
@@ -278,7 +279,7 @@
     return LETRAS.map((L, i) => `<span class="bead c${i % 5}" style="${pos(i, 44.5)};animation-delay:${(i * 0.05).toFixed(2)}s">${L}</span>`).join('');
   }
   const activos = () => JUG.filter(p => cfg.juega[p]);
-  const marca = `<header class="brand"><span class="kick">Pasapalabra con</span><h1><em>super</em>Tía <span>Vanessa</span></h1>
+  const marca = `<header class="brand"><span class="felices">🎄 ¡Felices fiestas! 🎄</span><span class="kick">Pasapalabra con</span><h1><em>super</em>Tía <span>Vanessa</span></h1>
     <svg class="lazo" viewBox="0 0 320 36" aria-hidden="true"><path d="M6 24 C40 2 70 2 92 18 S140 36 164 18 S196 0 200 16 S186 32 182 18 S214 6 244 18 S290 28 314 8"/></svg></header>`;
 
   function renderHome() {
@@ -293,7 +294,7 @@
     setScreen('home', `
       <main class="screen home">
         ${marca}
-        <div class="logo-ring">${ringHTML()}<button class="play" data-act="setup"><span aria-hidden="true">★</span>¡JUGAR!</button></div>
+        <div class="logo-ring">${ringHTML()}<button class="play" data-act="setup"><span aria-hidden="true">🎄</span>¡JUGAR!</button></div>
         <div class="team">${JUG.map(p => `<div class="member t${p}">${foto(p) ? avatarHTML(p, 'md') : `<span class="avatar md ini">${esc(nameOf(p).charAt(0))}</span>`}<b>${esc(nameOf(p))}</b></div>`).join('')}</div>
         ${marcador}
         <div class="row">
@@ -785,6 +786,69 @@
     return null;
   }
 
+const BELEN_SVG = `<svg class="belen-svg" viewBox="0 0 360 214" role="img" aria-label="Belén: el Niño Jesús en el pesebre con María, José, el buey, la mula, ovejas y la estrella de Belén">
+<defs>
+<linearGradient id="blc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071540"/><stop offset=".62" stop-color="#1f3b8a"/><stop offset="1" stop-color="#5a62b0"/></linearGradient>
+<radialGradient id="blg"><stop offset="0" stop-color="#fff6c2" stop-opacity=".95"/><stop offset=".4" stop-color="#ffd54a" stop-opacity=".45"/><stop offset="1" stop-color="#ffd54a" stop-opacity="0"/></radialGradient>
+<radialGradient id="bll" cx=".5" cy=".62" r=".6"><stop offset="0" stop-color="#ffe9a6"/><stop offset=".55" stop-color="#e8a23a"/><stop offset="1" stop-color="#5a3a1c"/></radialGradient>
+<linearGradient id="blb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0" stop-opacity=".5"/><stop offset="1" stop-color="#fff3b0" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="360" height="214" fill="url(#blc)"/>
+<g fill="#fff"><circle cx="24" cy="22" r="1.4"/><circle cx="52" cy="48" r="1"/><circle cx="84" cy="16" r="1.2"/><circle cx="118" cy="38" r="1"/><circle cx="246" cy="20" r="1.3"/><circle cx="282" cy="44" r="1"/><circle cx="318" cy="18" r="1.5"/><circle cx="340" cy="52" r="1"/><circle cx="68" cy="72" r=".9"/><circle cx="300" cy="78" r=".9"/><circle cx="214" cy="46" r=".9"/><circle cx="150" cy="14" r=".9"/></g>
+<path d="M180 36 L128 100 L232 100Z" fill="url(#blb)"/>
+<path d="M0 142 Q60 112 130 134 T250 130 T360 120 V214 H0Z" fill="#17446f"/>
+<path d="M0 156 Q80 134 150 150 T280 146 T360 138 V214 H0Z" fill="#14503b"/>
+<g transform="translate(284 122)">
+<g><ellipse cx="0" cy="26" rx="7" ry="2" fill="#0d2f24"/><path d="M-5 26 L-4 8 Q0 4 4 8 L5 26Z" fill="#b3263f"/><circle cx="0" cy="4" r="3.4" fill="#e9b78c"/><path d="M-3.6 2 L-3.6 -3 L-1.8 -.8 L0 -3.6 L1.8 -.8 L3.6 -3 L3.6 2Z" fill="#ffc83a"/><rect x="-8" y="14" width="4" height="4" rx=".6" fill="#ffc83a"/></g>
+<g transform="translate(15 4)"><ellipse cx="0" cy="22" rx="7" ry="2" fill="#0d2f24"/><path d="M-5 22 L-4 6 Q0 2 4 6 L5 22Z" fill="#2f8f5b"/><circle cx="0" cy="2" r="3.4" fill="#8a5a3b"/><path d="M-3.6 0 L-3.6 -5 L-1.8 -2.8 L0 -5.6 L1.8 -2.8 L3.6 -5 L3.6 0Z" fill="#ffc83a"/><rect x="-9" y="12" width="4" height="4" rx=".6" fill="#ffc83a"/></g>
+<g transform="translate(-15 6)"><ellipse cx="0" cy="20" rx="7" ry="2" fill="#0d2f24"/><path d="M-5 20 L-4 4 Q0 0 4 4 L5 20Z" fill="#7b3fb5"/><circle cx="0" cy="0" r="3.4" fill="#f0c9a0"/><path d="M-3.6 -2 L-3.6 -7 L-1.8 -4.8 L0 -7.6 L1.8 -4.8 L3.6 -7 L3.6 -2Z" fill="#ffc83a"/><rect x="5" y="10" width="4" height="4" rx=".6" fill="#ffc83a"/></g>
+</g>
+<rect x="74" y="146" width="212" height="68" fill="#2a1d12" opacity="0"/>
+<path d="M104 96 H256 V176 H104Z" fill="url(#bll)"/>
+<g>
+<ellipse cx="124" cy="164" rx="17" ry="11" fill="#7d4f33"/><rect x="112" y="168" width="4" height="9" rx="1.2" fill="#5e3a25"/><rect x="130" y="168" width="4" height="9" rx="1.2" fill="#5e3a25"/>
+<circle cx="110" cy="154" r="7.5" fill="#8d5a3a"/><ellipse cx="105" cy="158" rx="4.2" ry="3.2" fill="#e8c9a4"/><circle cx="103.6" cy="157.6" r=".7" fill="#4a2c1b"/><circle cx="106.6" cy="157.6" r=".7" fill="#4a2c1b"/><circle cx="108.6" cy="151.2" r="1" fill="#2c1a10"/>
+<path d="M103 148 q-6 -4 -5 -9 q4 3 8 5Z M116 148 q6 -4 5 -9 q-4 3 -8 5Z" fill="#f4ecd8"/>
+</g>
+<g>
+<ellipse cx="238" cy="164" rx="16" ry="10" fill="#8d8f9c"/><rect x="226" y="168" width="3.8" height="9" rx="1.2" fill="#6c6e79"/><rect x="244" y="168" width="3.8" height="9" rx="1.2" fill="#6c6e79"/>
+<circle cx="252" cy="155" r="6.8" fill="#9b9dab"/><ellipse cx="257" cy="158" rx="4" ry="3.1" fill="#d9d6d0"/><circle cx="258.6" cy="157.6" r=".7" fill="#3a3a44"/><circle cx="254.6" cy="152.6" r=".9" fill="#2c2c34"/>
+<path d="M246 150 q-3 -11 1 -14 q4 4 3 14Z M253 149 q1 -11 6 -12 q1 5 -2 13Z" fill="#8d8f9c"/>
+</g>
+<rect x="100" y="94" width="8" height="84" rx="2" fill="#6b4423"/><rect x="252" y="94" width="8" height="84" rx="2" fill="#6b4423"/>
+<path d="M86 100 L180 52 L274 100 L262 100 L180 64 L98 100Z" fill="#8a5a2b"/>
+<path d="M86 100 L180 50 L274 100Z" fill="#c68b3d"/>
+<g stroke="#8a5a2b" stroke-width="1.4" stroke-linecap="round" fill="none"><path d="M114 94 L180 60"/><path d="M130 98 L180 71"/><path d="M146 100 L180 83"/><path d="M246 94 L180 60"/><path d="M230 98 L180 71"/><path d="M214 100 L180 83"/></g>
+<path d="M86 100 L180 50 L274 100" stroke="#e1a955" stroke-width="2" fill="none" stroke-linecap="round"/>
+<ellipse cx="180" cy="176" rx="82" ry="7" fill="#d9a441"/><g stroke="#f2c14e" stroke-width="1.2" stroke-linecap="round"><path d="M120 176 l-4 -5 M136 178 l3 -5 M222 178 l-3 -5 M240 176 l4 -5 M160 179 l-2 -4 M200 179 l2 -4"/></g>
+<g>
+<path d="M132 176 Q132 146 145 136 Q153 132 160 137 Q168 150 168 176Z" fill="#2c5db0"/><path d="M146 140 Q150 160 148 176 L158 176 Q158 154 156 139Z" fill="#3f78d0" opacity=".7"/>
+<circle cx="152" cy="126" r="7.4" fill="#f0c9a0"/><circle cx="150" cy="127" r=".7" fill="#4a2c1b"/><circle cx="154.4" cy="127" r=".7" fill="#4a2c1b"/><path d="M150.6 130 q1.6 1.1 3.2 0" stroke="#a5503a" stroke-width=".7" fill="none"/>
+<path d="M143.4 128 C141 112 163 112 160.6 128 C160 121 146 121 143.4 128Z" fill="#f6f3ec"/><path d="M142 130 C140 118 144 114 152 114 C160 114 164 118 162 134 L158 146 L146 146Z" fill="#f6f3ec" opacity=".0"/>
+<ellipse cx="152" cy="116" rx="13" ry="3.2" fill="none" stroke="#ffd54a" stroke-width="1.6" transform="rotate(-6 152 116)"/>
+<circle cx="163" cy="146" r="2.6" fill="#f0c9a0"/>
+</g>
+<g>
+<path d="M196 176 Q198 140 211 130 Q219 126 226 131 Q234 144 232 176Z" fill="#b8742f"/><path d="M200 140 Q211 152 230 142 L231 160 Q214 168 198 158Z" fill="#4d7a3a"/>
+<circle cx="214" cy="121" r="7.6" fill="#e9b78c"/><path d="M206.6 119 Q214 108 221.4 119 Q217 114 206.6 119Z" fill="#4a2c1b"/><path d="M207.8 123.5 Q214 136 220.2 123.5 Q214 128 207.8 123.5Z" fill="#4a2c1b"/><circle cx="211.8" cy="120.6" r=".7" fill="#2c1a10"/><circle cx="216.2" cy="120.6" r=".7" fill="#2c1a10"/>
+<ellipse cx="214" cy="110.6" rx="12" ry="3" fill="none" stroke="#ffd54a" stroke-width="1.6"/>
+<path d="M236 176 V122 q0 -9 7 -8" stroke="#6b4423" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="229" cy="146" r="2.6" fill="#e9b78c"/>
+</g>
+<circle cx="180" cy="150" r="26" fill="url(#blg)"/>
+<path d="M162 152 L198 152 L194 172 L166 172Z" fill="#8a5a2b"/><path d="M162 152 L198 152" stroke="#6b4423" stroke-width="2"/><path d="M164 160 H196 M165 166 H195" stroke="#6b4423" stroke-width="1"/>
+<path d="M164 153 Q180 142 196 153 Q180 158 164 153Z" fill="#f2c14e"/>
+<ellipse cx="183" cy="148.4" rx="11.4" ry="4.6" fill="#fffdf6"/><circle cx="171.6" cy="146.6" r="5" fill="#f4cba4"/><circle cx="170" cy="146.4" r=".55" fill="#4a2c1b"/><circle cx="173.2" cy="146.4" r=".55" fill="#4a2c1b"/><ellipse cx="171.6" cy="140.6" rx="8" ry="2.2" fill="none" stroke="#ffd54a" stroke-width="1.4"/>
+<path d="M0 214 V186 Q40 170 90 184 T180 192 T290 184 T360 180 V214Z" fill="#0f3a2b"/>
+<g transform="translate(44 190)"><ellipse cx="0" cy="12" rx="13" ry="2.4" fill="#082519"/><g fill="#f6f1e6"><circle cx="-7" cy="3" r="6"/><circle cx="0" cy="-1" r="7"/><circle cx="7" cy="3" r="6"/><circle cx="-2" cy="6" r="6"/><circle cx="5" cy="6.4" r="5"/></g><circle cx="-10" cy="2" r="4" fill="#3a2d28"/><rect x="-7" y="8" width="2.6" height="5" fill="#3a2d28"/><rect x="5" y="8" width="2.6" height="5" fill="#3a2d28"/></g>
+<g transform="translate(316 196) scale(.8)"><ellipse cx="0" cy="12" rx="13" ry="2.4" fill="#082519"/><g fill="#f6f1e6"><circle cx="-7" cy="3" r="6"/><circle cx="0" cy="-1" r="7"/><circle cx="7" cy="3" r="6"/><circle cx="-2" cy="6" r="6"/><circle cx="5" cy="6.4" r="5"/></g><circle cx="10" cy="2" r="4" fill="#3a2d28"/><rect x="-7" y="8" width="2.6" height="5" fill="#3a2d28"/><rect x="5" y="8" width="2.6" height="5" fill="#3a2d28"/></g>
+<g transform="translate(180 34)"><circle class="bstar-h" r="30" fill="url(#blg)"/><g stroke="#fff3b0" stroke-width="1.6" stroke-linecap="round" opacity=".9"><path d="M0 -26 V26 M-26 0 H26" /><path d="M-17 -17 L17 17 M17 -17 L-17 17" stroke-width=".9"/></g><path d="M0 -14 L3.6 -3.6 L14 0 L3.6 3.6 L0 14 L-3.6 3.6 L-14 0 L-3.6 -3.6Z" fill="#ffe36b" stroke="#fff6c2" stroke-width=".8"/></g>
+</svg>`;
+  const belenHTML = () => `
+    <section class="belen" aria-label="Felicitación navideña">
+      ${BELEN_SVG}
+      <h3 class="fn">¡Feliz Navidad,<span>Ángela, Daniel y Vanessa!!!</span></h3>
+    </section>`;
+
   function renderFinal() {
     stopSpeech();
     const solo = G.order.length === 1;
@@ -799,7 +863,7 @@
       registrarPartida(win);
       const url = location.origin + location.pathname.replace(/index\.html$/, '');
       G.texto = `⭐ PASAPALABRA CON SUPERTÍA VANESSA\n${titulo}\n` +
-        rank.map(p => { const r = resumen(p); return `${nameOf(p)}: ${r.ok} ✅ · ${r.ko} ❌`; }).join('\n') + `\n${url}`;
+        rank.map(p => { const r = resumen(p); return `${nameOf(p)}: ${r.ok} ✅ · ${r.ko} ❌`; }).join('\n') + `\n🎄 ¡Feliz Navidad!\n${url}`;
     }
     const medallas = ['🥇', '🥈', '🥉'];
     const col = p => {
@@ -822,6 +886,7 @@
         <div class="emoji">${solo ? '🌟' : '🏆'}</div>
         <h2>${esc(titulo)}</h2>
         <div class="duel">${rank.map(col).join('')}</div>
+        ${belenHTML()}
         ${sugs}
         <button class="btn whats" data-act="whatsapp">💬 Enviar resultado por WhatsApp</button>
         <div class="row">
@@ -1142,6 +1207,19 @@
 
   // utilidades expuestas para pruebas
   window.PP = { game: () => G, actualizarBanco, bancoVersion: () => bancoVersion, checkAnswer, buildRosco, key, fold, LETRAS, conflict, get custom() { return custom; } };
+
+  /* nieve de fondo (decorativa; se oculta si el sistema pide menos movimiento) */
+  (function nevada() {
+    const w = document.createElement('div');
+    w.className = 'nevada'; w.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < 26; i++) {
+      const s = document.createElement('i');
+      const t = 7 + Math.random() * 8, z = 3 + Math.random() * 4;
+      s.style.cssText = 'left:' + (Math.random() * 100).toFixed(1) + '%;width:' + z.toFixed(1) + 'px;height:' + z.toFixed(1) + 'px;animation-duration:' + t.toFixed(1) + 's,' + (2 + Math.random() * 3).toFixed(1) + 's;animation-delay:-' + (Math.random() * t).toFixed(1) + 's,0s;opacity:' + (0.55 + Math.random() * 0.4).toFixed(2);
+      w.appendChild(s);
+    }
+    document.body.appendChild(w);
+  })();
 
   renderHome();
 })();

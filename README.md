@@ -8,7 +8,7 @@ Rosco de palabras para jugar en familia. App instalable (PWA) que funciona sin c
 - Gana quien acierte más letras; si empatan, quien falle menos.
 
 ## Preguntas
-- `preguntas.js`: 825 preguntas (25 letras × 3 niveles × 10, más 3 por letra de oposiciones a Administrativo del Estado en el nivel 3).
+- `preguntas.js`: 975 preguntas (25 letras × 3 niveles × 10, más 3 por letra de oposiciones a Administrativo del Estado en el nivel 3, más 150 de Navidad: 2 por letra y nivel).
 - Dentro de la app, **Mis preguntas** permite añadir preguntas propias (solo en ese dispositivo).
 - Al añadir preguntas sube `BANCO_VERSION`; al cambiar archivos, sube `VERSION` en `sw.js`.
 
@@ -18,3 +18,8 @@ Rosco de palabras para jugar en familia. App instalable (PWA) que funciona sin c
 
 ## Tipografías
 Baloo 2 y DM Sans, con licencia SIL Open Font License (ver `fonts/`).
+
+## Tema navideño
+- Colores, nieve, luces y portada navideños; al terminar una partida sale un belén con «¡Feliz Navidad, Ángela, Daniel y Vanessa!!!».
+- Para volver al tema normal: borrar el bloque «TEMA NAVIDEÑO» al final de `style.css`, la función `nevada` y `belenHTML()` de `app.js`, y subir `VERSION` en `sw.js`.
+- Las preguntas de Navidad (tema `nav`) salen más a menudo: se regula con `PESO_NAV` en `app.js` (1 = igual que las demás).
