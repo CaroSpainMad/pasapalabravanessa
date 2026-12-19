@@ -219,10 +219,22 @@
     const root = document.documentElement;
     root.style.setProperty('--vh', vh / 100 + 'px');
     const land = vw > vh * 1.15;
-    let s = land ? Math.min(vh - 140, vw * 0.48 - 30) : Math.min(vw - 40, vh - 375);
-    s = Math.max(130, Math.min(s, 520));
-    root.style.setProperty('--rs', s + 'px');
+    const compact = !land && vh < 700; // móvil en vertical con el teclado abierto
     document.body.classList.toggle('land', land);
+    document.body.classList.toggle('compact', compact);
+    let s;
+    if (land) s = Math.min(vh - 140, vw * 0.48 - 30);
+    else if (compact) {
+      // el rosco ocupa todo el hueco que dejan la cabecera y el panel de la pregunta (que en este modo tiene altura fija)
+      const stage = document.querySelector('.game:not(.repaso) .stage'), panel = stage && stage.querySelector('.panel');
+      if (stage && panel) {
+        const cs = getComputedStyle(stage);
+        const libre = stage.clientHeight - parseFloat(cs.paddingTop) - (parseFloat(cs.rowGap) || 6) - panel.offsetHeight - 4;
+        s = Math.min(vw - 24, libre);
+      } else s = vw - 40;
+    } else s = Math.min(vw - 40, vh - 375);
+    s = Math.max(compact ? 120 : 130, Math.min(s, 520));
+    root.style.setProperty('--rs', s + 'px');
   }
   window.addEventListener('resize', fit);
   if (window.visualViewport) window.visualViewport.addEventListener('resize', () => { fit(); if (cur === 'game') window.scrollTo(0, 0); });
@@ -569,10 +581,10 @@
           <div class="panel">
             <div class="qcard" id="qcard"><div class="qtag" id="qtag"></div><p id="qtext"></p></div>
             <form id="af" autocomplete="off">
-              <input id="ans" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="Tu respuesta" placeholder="Escribe tu respuesta…">
+              <input id="ans" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="Tu respuesta" placeholder="Tu respuesta…">
               <button class="btn primary" type="submit">Responder</button>
             </form>
-            <button class="btn pasa" type="button" data-act="pasa">⏭️ PASAPALABRA</button>
+            <button class="btn pasa" type="button" data-act="pasa">⏭️ <span class="pl">PASAPALABRA</span><span class="pc">PASA</span></button>
           </div>
         </section>
         <div class="overlay hidden" id="pauseOv"><div class="card center"><h2>⏸️ Pausa</h2><p>El tiempo está parado.</p><button class="btn big primary" data-act="resume">Seguir jugando</button><button class="btn small" data-act="home">Abandonar la partida</button></div></div>

@@ -307,3 +307,30 @@ body { padding-top: 14px; }
 @media (prefers-reduced-motion: reduce) { .nevada { display: none; } }
 .letra { border-color: #c9a6a0; box-shadow: 0 2px 6px rgba(90, 40, 40, .18); }
 .letra.ok { border-color: var(--green); } .letra.ko { border-color: var(--red); } .letra.cur { border-color: var(--ink); }
+
+/* ---------- móvil en vertical con el teclado abierto: rosco lo más grande posible ---------- */
+.pasa .pc { display: none; }
+body.compact::before { height: 12px; background-size: 56px 12px, 56px 12px, 56px 12px, 56px 12px, 100% 2px; }
+body.compact .game:not(.repaso) { gap: 4px; padding-top: 6px; padding-bottom: 6px; padding-left: 10px; padding-right: 10px; }
+body.compact .game:not(.repaso) .opps { display: none; }
+body.compact .game:not(.repaso) .time { font-size: 1.35rem; padding: 3px 11px; border-width: 2.5px; }
+body.compact .game:not(.repaso) .who { font-size: 1rem; }
+body.compact .game:not(.repaso) .tools button { width: 34px; height: 34px; font-size: .95rem; }
+body.compact .game:not(.repaso) .bar { height: 5px; }
+body.compact .game:not(.repaso) .stage { gap: 4px; padding-top: 8px; justify-content: space-between; overflow: hidden; }
+body.compact .game:not(.repaso) .panel { display: grid; grid-template-columns: 1fr auto; gap: 5px; }
+body.compact .game:not(.repaso) .qcard { grid-column: 1 / -1; height: 96px; min-height: 0; padding: 5px 12px 6px; overflow-y: auto; border-top-width: 5px; border-radius: 18px; box-shadow: 0 5px 12px rgba(90, 40, 40, .1); }
+body.compact .game:not(.repaso) .qtag { font-size: .72rem; margin-bottom: 1px; }
+body.compact .game:not(.repaso) .qcard p { font-size: clamp(.86rem, 3.9vw, 1.02rem); line-height: 1.22; }
+body.compact .game:not(.repaso) .qcard.long p { font-size: clamp(.8rem, 3.5vw, .95rem); line-height: 1.2; }
+body.compact .game:not(.repaso) .qcard.good p, body.compact .game:not(.repaso) .qcard.bad p { font-size: 1.25rem; }
+body.compact .game:not(.repaso) #af { min-width: 0; gap: 5px; }
+body.compact .game:not(.repaso) #ans { padding: 8px 13px; font-size: 1.02rem; border-width: 2.5px; }
+body.compact .game:not(.repaso) #af .btn { padding: 8px 12px; font-size: .95rem; min-height: 0; }
+body.compact .game:not(.repaso) .btn.pasa { width: auto; padding: 8px 11px; font-size: .95rem; min-height: 0; }
+body.compact .game:not(.repaso) .pasa .pl { display: none; }
+body.compact .game:not(.repaso) .pasa .pc { display: inline; }
+/* la guirnalda ocupa sitio arriba: la pantalla de juego se acorta lo mismo para no pasarse de alto */
+body { --bp: 14px; padding-top: var(--bp); }
+body.compact { --bp: 8px; }
+.game { height: calc(var(--vh) * 100 - var(--bp)); }
