@@ -8,7 +8,7 @@ Rosco de palabras para jugar en familia. App instalable (PWA) que funciona sin c
 - Gana quien acierte más letras; si empatan, quien falle menos.
 
 ## Preguntas
-- `preguntas.js`: 975 preguntas (25 letras × 3 niveles × 10, más 3 por letra de oposiciones a Administrativo del Estado en el nivel 3, más 150 de Navidad: 2 por letra y nivel).
+- `preguntas.js`: 1725 preguntas (25 letras × 3 niveles × 20, más 3 por letra de oposiciones a Administrativo del Estado en el nivel 3, más 150 de Navidad: 2 por letra y nivel).
 - Dentro de la app, **Mis preguntas** permite añadir preguntas propias (solo en ese dispositivo).
 - Al añadir preguntas sube `BANCO_VERSION`; al cambiar archivos, sube `VERSION` en `sw.js`.
 
